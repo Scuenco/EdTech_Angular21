@@ -1,1 +1,112 @@
 /* You can add global styles to this file, and also import other style files */
+.logo {
+  height: 40px;
+}
+
+/* Course Component */
+.list-lessons > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list-lessons ul li i {
+  list-style: none;
+  margin-right: 7px;
+}
+
+.list-lessons ul li span {
+  float: right;
+}
+.text-justify {
+  text-align: justify;
+}
+/* End Course Component */
+.cartCounter {
+  background-color: #ec5252;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.43;
+  margin: -6px 0 0 5px;
+  padding: 0px 7px;
+  position: absolute;
+  white-space: nowrap;
+  z-index: 1;
+}
+#toastCart {
+  bottom: 0;
+  right: 0;
+  z-index: 100;
+  position: fixed;
+}
+.app-page {flex:1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+/* .app-page > app-main-layout, .app-page > * { 
+  flex: 1; 
+} */
+footer {
+  background-color: #222e3a;
+  color: #e6e4e4;
+  padding: 12px;
+  width: 100%;
+  font-size: 14px;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+footer h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+footer p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+footer a {
+  font-size: 14px;
+}
+
+footer .text-center p {
+  font-size: 12px;
+}
+footer a, footer:visited {
+  color: #b2a5ec;
+  text-decoration: none;
+}
+
+@media(min-width: 768px) {
+  body {
+    /* leave some extra space for the footer if a user scrolls */
+    /* margin-bottom: 250px !important; */
+  }
+}
+
+/* flex‑column layout keeps footer at the bottom when content is short */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+.layout-content { 
+  /* flex: 1;  */
+  /* position: fixed; */
+  /* padding-top: [ headerHeight] ; */
+  /* min-height: calc(100vh - headerHeight - footerHeight); */
+  min-height: calc(100vh - 66px - 255px);
+ }

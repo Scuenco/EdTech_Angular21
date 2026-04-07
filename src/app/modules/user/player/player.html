@@ -1,0 +1,91 @@
+@if (course) {
+  <div class="mb-4">
+    <h2><a [routerLink]="['user/courses/']" style="text-decoration: none;" title="Go back" ><i class="bi bi-stack"></i>{{course.name}}</a></h2>
+  </div>
+  <div style="height: 100vh; margin:0; margin-bottom: -250px;">
+    <div class="row g-0">
+      <div class="col-sm-9">
+        <div class="ratio ratio-16x9">
+          <iframe [src]="videoUrl | safe" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;"></iframe>
+        </div>
+        <div style="padding-right:20px;" class="d-none d-sm-block">
+          <h3 class="pt-4">Description</h3>
+          <div [innerHTML]="course.description"></div>
+        </div>
+      </div>
+      <div class="col-sm-3">
+        <!-- <div class="accordion mb-4" id="accordionLessons">
+          @for (topic of course.courseTopics; track topic.id) {
+            <div class="card">
+              <div class="card-header" id="headingOne">
+                <h5 class="mb-0">
+                  <button class="btn btn-link" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    {{topic.topicName}}
+                  </button>
+                </h5>
+              </div>
+              <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionLessons">
+                <div class="accordion-body">
+                  <ul>
+                    @for (lesson of topic.lessons; track lesson.id) {
+                      <li class="list-group-item">
+                        <a (click)="playVideo(lesson.videoPath)" style="cursor: pointer;">
+                          <i class="bi bi-play-circle"></i> {{lesson.lessonName}}
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </div>
+            </div>
+          }
+        </div> -->
+      @if(course?.courseTopics?.length>0) {
+      <div class="accordion" id="accordionLesson">
+        @for(item of course.courseTopics; track item.id ) {
+          <div class="accordion-item">
+          <h2 class="accordion-header" [id]="'heading' + item.id">
+            <button
+              class="accordion-button"
+              type="button"
+              data-bs-toggle="collapse"
+              [attr.data-bs-target]="'#collapse' + item.id"
+              aria-expanded="true"
+              aria-controls="collapseOne"
+            >
+              {{item.topicName}}
+            </button>
+          </h2>
+          <div
+            [id]="'collapse' + item.id"
+            class="accordion-collapse collapse show"
+            [attr.aria-labelledby]="'heading' + item.id"
+            data-bs-parent="#accordionLesson"
+          >
+            <div class="accordion-body">
+              <div class="list-lessons">
+                <ul class="p-0">
+                @for (lesson of item.lessons; track lesson.id) {
+                  <li class="list-group-item">
+                    <a (click)="playVideo(lesson.videoPath)" style="cursor: pointer; text-decoration: none;">
+                      <i class="bi bi-play-circle"></i>
+                      {{lesson.lessonName}}
+                    <span>{{lesson.duration}}</span></a>
+                  </li>
+                }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+      }
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="text-center p-5">
+    <p>Loading course data...</p>
+  </div>
+}

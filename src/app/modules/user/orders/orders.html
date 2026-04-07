@@ -1,0 +1,33 @@
+<h2 class="mt-4">My Orders</h2>
+<hr />
+<table class="table">
+  <thead>
+    <tr>
+      <th>Order ID</th>
+      <th>Payment Id</th>
+      <th>Created Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (order of orders; track order.id) {
+    <tr >
+      <td>{{ order.id }}</td>
+      <td>{{ order.paymentId }}</td>
+      <td>{{ order.createdDate }}</td>
+      <td><a class="btn btn-success" [routerLink]="['/user/order', order.id]">Details</a></td>
+    </tr>
+  }
+  </tbody>
+</table>
+@if (orders != undefined && orders.length === 0) {
+  <div class="row">
+    <div class="col-sm-12 mt-4">
+      <p style="min-height:300px">You have not made any orders yet. Explore our course catalog and start learning today! <br/><br/>
+        <a [routerLink]="['/courses']" class="btn btn-outline-primary">Browse Courses</a>
+      </p>
+    </div>
+  </div>
+}
+
+

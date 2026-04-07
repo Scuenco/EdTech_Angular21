@@ -1,0 +1,95 @@
+<div style="background: #e7eaed; border-bottom: 1px solid #dce4eb;">
+  <div class="container">
+    <div class="row pt-4 pb-4">
+      <div class="col-sm-8">
+        <h2>{{course?.name}}</h2>
+        <p>{{course?.summary}}</p>
+      </div>
+      <div class="col-sm-4">
+        <iframe class="embed-responsive-item" [src]="course?.demoUrl | safe" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container pt-4 pb-4">
+  <div class="row ">
+    <div class="col-sm-8">
+      <h3>Description</h3>
+      <div [innerHTML]="course?.description"></div>
+        <h3>Course Lessons</h3>
+      @if(course?.courseTopics?.length>0) {
+      <div class="accordion" id="accordionLesson">
+        @for(item of course.courseTopics; track item.id ) {
+          <div class="accordion-item">
+          <h2 class="accordion-header" [id]="'heading' + item.id">
+            <button
+              class="accordion-button"
+              type="button"
+              data-bs-toggle="collapse"
+              [attr.data-bs-target]="'#collapse' + item.id"
+              aria-expanded="true"
+              aria-controls="collapseOne"
+            >
+              {{item.topicName}}
+            </button>
+          </h2>
+          <div
+            [id]="'collapse' + item.id"
+            class="accordion-collapse collapse show"
+            [attr.aria-labelledby]="'heading' + item.id"
+            data-bs-parent="#accordionLesson"
+          >
+            <div class="accordion-body">
+              <div class="list-lessons">
+                <ul>
+                @for (lesson of item.lessons; track lesson.id) {
+                  <li>
+                    <i class="bi bi-play-circle"></i>{{lesson.lessonName}}
+                    <span>{{lesson.duration}}</span>
+                  </li>
+                }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+      }
+    </div>
+    <div class="col-sm-4">
+      <div class="card p-2">
+        <h3 class="ps-2">Course Pricing</h3>
+        <div class="card-body">
+          <div class="card-text text-center">
+            <h3>{{course?.unitPrice | currency: 'USD'}}</h3>
+            <p class="mt-4">
+              <button class="btn btn-outline-primary" (click)="AddToCart(course.id, course.name, course.imageUrl, course.unitPrice, 1)">Add To Cart</button>&nbsp;&nbsp;
+              <button class="btn btn-info" (click)="BuyNow(course.id, course.name, course.imageUrl, course.unitPrice, 1)">Buy Now</button>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="card p-2 mt-5">
+        <div class="card-body">
+          <div class="card-text text-center">
+            <h3>About the Mentor</h3>
+            <p class="mt-4 text-justify">
+              {{course.mentor.biography}}
+            </p>
+            <div>
+              <img class="rounded-circle"
+                [src]="imageServer + course.mentor.imageUrl"/>
+              <h4>{{course.mentor.name}}</h4>
+              <div>{{course.mentor.title}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-toast [message]="message"></app-toast>

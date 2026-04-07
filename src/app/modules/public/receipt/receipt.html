@@ -1,0 +1,17 @@
+<h2>Payment Receipt</h2>
+<div class="col-sm-6">
+  <ul class="mt-3 list-group list-group-flush">
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      PaymentId: <span>{{ receipt?.paymentId }}</span>
+    </li>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      Email: <span>{{ receipt?.email }}</span>
+    </li>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      Grand Total: <span>{{ receipt?.grandTotal | currency: 'USD' }}</span>
+    </li>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      Status: <span>{{ receipt?.status }}</span>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,32 @@
+<h2>Topic List</h2>
+<a [routerLink]="['/admin/topic/create']" class="btn btn-primary">Create Topic</a>
+<hr/>
+<div  class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (topic of topics; track topic.id) {
+        <tr >
+          <td>{{topic.id}}</td>
+          <td>{{topic.topicName}}</td>
+          <td>{{topic.courseName}}</td>
+          <td>{{topic.isActive == true?'Active':'Inactive'}}</td>
+          <td>
+            <a [routerLink]="['/admin/topic/edit', topic.id]" class="btn btn-success">Edit</a>&nbsp;
+            <a [routerLink]="['/admin/topic', topic.id, 'lessons']" class="btn btn-success">Lessons</a>&nbsp;
+            <button class="btn btn-danger" (click)="deleteTopic(topic.id)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+

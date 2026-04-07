@@ -1,0 +1,32 @@
+ <div class="row pt-4">
+  <h2 class="mb-4 col-sm-12">Our Courses</h2>
+ </div>
+ <div class="row">
+  @for(course of courses(); track $index){
+  <div class="col-sm-4 mb-4">
+    <div class="card shadow h-100">
+    <!-- <ng-container *ngIf="course.url; else missingUrl"> -->
+      <a [routerLink]="[course.url]">
+        <img class="card-img-top" [src]="imageServer + course.imageUrl" [alt]="course.name" style="width: 100%; height: 169px"/>
+      </a>
+    <!-- </ng-container> -->
+    <!-- <ng-template #missingUrl>
+      <a class="disabled" title="Course link unavailable">
+        <img class="card-img-top" [src]="imageServer + course.imageUrl" [alt]="course.name" style="width: 100%; height: 169px"/>
+      </a>
+    </ng-template> -->
+      <div class="card-body">
+        <h4 class="card-title">{{course.name}}</h4>
+        <p class="card-text">{{course.summary}}</p>
+        <p class="text-secondary">{{course.unitPrice | currency}}</p>
+        <p class="d-flex justify-content-between align-items-center">
+          <span class="pt-2 ">Level: Beginner</span>
+          <button class="btn btn-outline-primary " (click)="AddToCart(course.id, course.name, course.imageUrl, course.unitPrice, 1)">Add to Cart</button>
+        </p>
+      </div>
+    </div>
+  </div>
+  }
+ </div>
+
+<app-toast [message]="message"></app-toast>

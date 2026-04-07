@@ -1,0 +1,30 @@
+<h2>Course List</h2>
+<a [routerLink]="['/admin/courses/create']" class="btn btn-primary">Create Course</a>
+<hr/>
+<div  class="table-responsive">
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Unit Price</th>
+        <th>Image</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (course of courses; track course.id) {
+        <tr >
+          <td>{{course.id}}</td>
+          <td>{{course.name}}</td>
+          <td>{{course.unitPrice}}</td>
+          <td><img [src]=`${imageServer}${course.imageUrl}` height="100"/></td>
+          <td>
+            <a [routerLink]="['/admin/courses/edit', course.id]" class="btn btn-success">Edit</a>&nbsp;&nbsp;
+            <button class="btn btn-danger" (click)="Delete(course.id)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

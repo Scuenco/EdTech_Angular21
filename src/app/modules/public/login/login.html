@@ -1,0 +1,29 @@
+<div class="col-sm-6 offset-lg-3 mt-4">
+  <h2>User Login</h2>
+  <hr />
+  <div >
+    @if(failed == true) {
+      <div class="alert alert-danger">
+        <strong>Login Failed!</strong> Please check your username and password.
+      </div>
+    }
+    <form #form="ngForm" [formGroup]="loginfrm" (submit)="validateLogin()">
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" formControlName="username" class="form-control" name="username"
+        [class.is-invalid]="loginfrm.controls['username']?.errors && (loginfrm.controls['username']?.dirty || loginfrm.controls['username']?.touched || form.submitted)">
+        @if (loginfrm.controls['username']?.errors && (form.submitted || loginfrm.controls['username']?.dirty || loginfrm.controls['username']?.touched )) {
+          <span class="text-danger">Username is required.</span>
+        }
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" formControlName="password" class="form-control" name="password"
+        [class.is-invalid]="loginfrm.controls['password']?.errors && (loginfrm.controls['password']?.dirty || loginfrm.controls['password']?.touched || form.submitted)">
+        @if (loginfrm.controls['password']?.errors && (form.submitted || loginfrm.controls['password']?.dirty || loginfrm.controls['password']?.touched)) {
+          <span class="text-danger">Password is required.</span>
+        }
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>

@@ -1,0 +1,39 @@
+<h2 class="mt-4">Order Details</h2>
+<hr />
+<dl class="row">
+  <dt class="col-sm-3">Order ID</dt>
+  <dd class="col-sm-9">{{ order?.id }}</dd>
+
+  <dt class="col-sm-3">Created Date</dt>
+  <dd class="col-sm-9">{{ order?.createdDate }}</dd>
+
+  <dt class="col-sm-3">Total</dt>
+  <dd class="col-sm-9">{{ order?.grandTotal | currency: 'USD' }}</dd>
+
+</dl>
+<table class="table">
+  <thead>
+    <tr>
+      <th colspan="2">Item Details</th>
+      <th>Description</th>
+      <th>Unit Price</th>
+      <th>Quantity</th>
+      <th>Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of order?.items; track item.id) {
+    <tr>
+      <td><img [src]="item.imageUrl" [alt]="item.name" class="img-thumbnail" style="max-width: 100px; height: auto;"></td>
+      <td>{{ item.name }}</td>
+      <td>{{ item.description }}</td>
+      <td>{{ item.unitPrice | currency:'USD':'symbol':'1.2-2' }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.total | currency:'USD':'symbol':'1.2-2' }}</td>
+    </tr>
+    }
+  </tbody>
+</table>
+<p>
+  <a [routerLink]="['/user/orders']" class="btn btn-outline-secondary">Back to Orders</a>
+</p>
